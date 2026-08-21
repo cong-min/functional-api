@@ -12,6 +12,7 @@ declare module FunctionalAPI {
   export type Config = {
     port?: number | string,
     src?: string,
+    allowedMethods?: string | string[],
     middlewares?: Koa.Middleware[],
     context?: (ctx?: Context) => void,
     application?: (app?: App) => void,
