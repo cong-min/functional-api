@@ -28,6 +28,7 @@ if (isExists) {
 const functionSrc = process.env.FUNCTIONAL_API_SRC || config.src || './';
 
 config = {
+  ...config,
   port: process.env.FUNCTIONAL_API_PORT || config.port || 20209,
   src: path.resolve(process.cwd(), functionSrc),
   middlewares: config.middlewares || [],

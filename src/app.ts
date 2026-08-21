@@ -15,6 +15,20 @@ app.use(async (ctx, next) => {
   config.context?.(ctx);
   await next();
 });
+// allowed methods
+app.use(async (ctx, next) => {
+  if (ctx.method !== 'OPTIONS' && config.allowedMethods) {
+    const methods = (Array.isArray(config.allowedMethods)
+      ? config.allowedMethods
+      : String(config.allowedMethods).split(','))
+      .map((method) => method.trim().toUpperCase())
+      .filter(Boolean);
+    if (!methods.includes(ctx.method.toUpperCase())) {
+      ctx.throw(405, 'Method Not Allowed');
+    }
+  }
+  await next();
+});
 // built-in middlewares
 app.use(logger(config['koa-logger']));
 app.use(koaBody({
